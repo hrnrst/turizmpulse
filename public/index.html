@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurizmPulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#0ea5e9;
+  --accent-dark:#0284c7;
+  --dark:#0f172a;
+  --dark2:#1e293b;
+  --text:#1e293b;
+  --muted:#64748b;
+  --light:#f1f5f9;
+  --border:#e2e8f0;
+  --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--light);color:var(--text);line-height:1.5}
+a{text-decoration:none;color:inherit}
+
+/* TOP BAR */
+#top-bar{background:var(--dark);color:#94a3b8;font-size:11.5px;padding:5px 0;letter-spacing:.3px}
+#top-bar .inner{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+#top-bar .tdate{color:#cbd5e1}
+#top-bar .ttag{display:flex;align-items:center;gap:6px}
+#top-bar .ttag::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block}
+
+/* HEADER */
+header{background:var(--white);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(15,23,42,.07)}
+.header-inner{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:20px;height:64px}
+.logo{cursor:pointer;display:flex;align-items:baseline;gap:0;flex-shrink:0}
+.logo-text{font-size:22px;font-weight:900;color:var(--dark);letter-spacing:-1px}
+.logo-text span{color:var(--accent)}
+.logo-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;margin:0 1px 3px}
+.header-divider{width:1px;height:28px;background:var(--border);margin:0 4px}
+.header-tagline{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.5px;text-transform:uppercase;display:none}
+.search-box{display:flex;flex:1;max-width:300px;margin-left:auto;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;transition:border .2s}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box input{flex:1;padding:8px 12px;border:none;font-size:13px;outline:none;font-family:inherit;color:var(--text);background:transparent}
+.search-box button{padding:7px 12px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:14px;transition:background .2s}
+.search-box button:hover{background:var(--accent-dark)}
+
+/* NAV */
+nav{background:var(--dark);border-bottom:1px solid rgba(255,255,255,.05)}
+nav .inner{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap}
+nav a{color:#94a3b8;padding:11px 14px;font-size:12.5px;font-weight:600;display:block;transition:color .2s;position:relative;letter-spacing:.3px;text-transform:uppercase}
+nav a::after{content:'';position:absolute;bottom:0;left:14px;right:14px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .2s}
+nav a:hover{color:#e2e8f0}
+nav a.active{color:#fff}
+nav a.active::after{transform:scaleX(1)}
+
+/* BREAKING */
+#breaking{background:var(--dark2);color:#e2e8f0;padding:7px 0;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06)}
+.breaking-inner{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px}
+.breaking-label{background:var(--accent);color:#fff;font-weight:700;font-size:10px;padding:3px 10px;border-radius:20px;white-space:nowrap;letter-spacing:1px;text-transform:uppercase;flex-shrink:0}
+.ticker{overflow:hidden;flex:1}
+.ticker-text{white-space:nowrap;animation:scroll 45s linear infinite;font-size:12.5px;color:#cbd5e1}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* CONTAINER */
+.container{max-width:1240px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+.grid-4{grid-template-columns:1fr 1fr 1fr 1fr;gap:16px}
+
+/* CARDS */
+.card{background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:box-shadow .22s,transform .22s;cursor:pointer}
+.card:hover{box-shadow:0 8px 28px rgba(15,23,42,.1);transform:translateY(-3px)}
+.card .img-wrap{position:relative;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+.card-body{padding:14px}
+.cat-badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;color:#fff;margin-bottom:8px;text-transform:uppercase;letter-spacing:.6px}
+.card h3{font-size:14px;font-weight:700;line-height:1.45;color:var(--text);transition:color .2s}
+.card:hover h3{color:var(--accent)}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:6px}
+.card-meta{font-size:11px;color:#94a3b8;margin-top:10px;display:flex;gap:10px;align-items:center}
+.card-meta .dot{width:3px;height:3px;background:#cbd5e1;border-radius:50%}
+
+/* FEATURED */
+.card-featured .card-body{padding:18px}
+.card-featured h3{font-size:19px;font-weight:800;line-height:1.35}
+.card-featured p{font-size:13.5px;margin-top:8px}
+
+/* HERO CARD — tam resim üstü yazı */
+.card-hero{border-radius:12px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:16/9;display:block;border:none}
+.card-hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card-hero:hover img{transform:scale(1.04)}
+.card-hero .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,.88) 0%,rgba(15,23,42,.3) 55%,transparent 100%)}
+.card-hero .hero-body{position:absolute;bottom:0;left:0;right:0;padding:20px}
+.card-hero .hero-body h3{font-size:20px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px}
+.card-hero .hero-body p{font-size:13px;color:#cbd5e1;line-height:1.5}
+.card-hero .hero-body .card-meta{color:#94a3b8;margin-top:8px}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.widget{background:var(--white);border-radius:10px;border:1px solid var(--border);overflow:hidden}
+.widget-title{padding:12px 16px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px}
+.widget-title::before{content:'';width:3px;height:14px;background:var(--accent);border-radius:2px;display:inline-block}
+.widget-list .item{display:flex;gap:11px;padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.widget-list .item:last-child{border:none}
+.widget-list .item:hover{background:var(--light)}
+.widget-list .item img{width:68px;height:50px;object-fit:cover;border-radius:6px;flex-shrink:0}
+.widget-list .item h4{font-size:12.5px;font-weight:600;line-height:1.4;color:var(--text)}
+.widget-list .item:hover h4{color:var(--accent)}
+.widget-list .item span{font-size:11px;color:#94a3b8;margin-top:4px;display:block}
+.widget-list .item-num{font-size:20px;font-weight:900;color:var(--border);min-width:24px;line-height:1}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.section-header h2{font-size:13px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:1px}
+.sh-line{flex:1;height:1px;background:var(--border)}
+.sh-accent{width:32px;height:2px;background:var(--accent);border-radius:1px;flex-shrink:0}
+
+/* ARTICLE */
+#news-detail{display:none}
+#news-list{display:block}
+#cat-page{display:none}
+.article-header{margin-bottom:22px}
+.article-header h1{font-size:28px;font-weight:900;color:var(--dark);line-height:1.28;margin:10px 0 14px}
+.article-header p.summary{font-size:16px;color:var(--muted);line-height:1.65;font-style:italic;border-left:3px solid var(--accent);padding-left:14px;margin-bottom:14px}
+.article-meta{font-size:12px;color:#94a3b8;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.article-meta span{display:flex;align-items:center;gap:5px}
+.article-image{width:100%;max-height:500px;object-fit:cover;border-radius:10px;margin-bottom:24px;display:block}
+.article-content{font-size:16px;line-height:1.85;color:#334155}
+.article-content p{margin-bottom:18px}
+.article-content h2,.article-content h3{margin:24px 0 12px;color:var(--dark)}
+.back-btn{background:var(--light);color:var(--dark);border:1px solid var(--border);padding:8px 18px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;margin-bottom:20px;display:inline-flex;align-items:center;gap:7px;transition:all .2s;font-family:inherit}
+.back-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* FOOTER */
+footer{background:var(--dark);color:#64748b;padding:48px 0 24px;margin-top:40px}
+.footer-grid{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+.footer-brand .logo-text{font-size:20px;font-weight:900;color:#e2e8f0;margin-bottom:10px}
+.footer-brand .logo-text span{color:var(--accent)}
+.footer-brand p{font-size:12.5px;line-height:1.7;max-width:240px}
+.footer-grid h4{color:#94a3b8;font-size:10.5px;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:1.2px}
+.footer-grid ul{list-style:none}
+.footer-grid ul li{margin-bottom:8px}
+.footer-grid ul li a{font-size:13px;color:#475569;transition:color .2s}
+.footer-grid ul li a:hover{color:var(--accent)}
+.footer-bottom{max-width:1240px;margin:32px auto 0;padding:20px 20px 0;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:wrap;gap:8px}
+
+/* ADMIN BTN */
+.admin-btn{font-size:12px;font-weight:600;color:var(--muted);border:1.5px solid var(--border);padding:6px 12px;border-radius:7px;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.admin-btn:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+/* SLIDER */
+.slider-wrap{position:relative;border-radius:12px;overflow:hidden;margin-bottom:14px;cursor:pointer}
+.slider-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.slide{min-width:100%;position:relative;aspect-ratio:16/9}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .img-placeholder{width:100%;height:100%}
+.slide .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,.9) 0%,rgba(15,23,42,.25) 55%,transparent 100%)}
+.slide .hero-body{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.slide .hero-body h3{font-size:21px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:6px}
+.slide .hero-body p{font-size:13px;color:#cbd5e1;line-height:1.5}
+.slide .hero-body .card-meta{color:#94a3b8;margin-top:8px}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,23,42,.55);color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:10;backdrop-filter:blur(4px)}
+.slider-arrow:hover{background:var(--accent)}
+.slider-prev{left:12px}
+.slider-next{right:12px}
+.slider-dots{position:absolute;bottom:14px;right:20px;display:flex;gap:6px;z-index:10}
+.slider-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .2s;border:none;padding:0}
+.slider-dot.active{background:#fff;width:20px;border-radius:4px}
+
+/* KÖŞE YAZILARI */
+.col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col-card{background:var(--white);border-radius:10px;border:1px solid var(--border);padding:20px;cursor:pointer;transition:box-shadow .22s,transform .22s;display:flex;flex-direction:column;gap:12px}
+.col-card:hover{box-shadow:0 8px 28px rgba(15,23,42,.1);transform:translateY(-3px)}
+.col-author{display:flex;align-items:center;gap:12px}
+.col-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--border)}
+.col-avatar-placeholder{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0}
+.col-author-info h4{font-size:14px;font-weight:700;color:var(--text)}
+.col-author-info span{font-size:11.5px;color:var(--muted)}
+.col-divider{height:1px;background:var(--border)}
+.col-article h5{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:5px}
+.col-card:hover .col-article h5{color:var(--accent)}
+.col-article p{font-size:12px;color:var(--muted);line-height:1.55}
+.col-date{font-size:11px;color:#94a3b8;margin-top:8px}
+
+/* UTILS */
+.hidden{display:none!important}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+.img-placeholder{width:100%;aspect-ratio:16/9;background:var(--light);display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:28px;border-radius:8px}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .grid,.grid-4{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .grid,.grid-4{grid-template-columns:1fr}
+  .logo-text{font-size:18px}
+  .search-box{max-width:180px}
+  nav a{padding:9px 10px;font-size:11px}
+  .footer-grid{grid-template-columns:1fr}
+  .article-header h1{font-size:21px}
+  .footer-bottom{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div id="top-bar">
+  <div class="inner">
+    <span class="tdate" id="date-display"></span>
+    <span class="ttag">Turizm &amp; Seyahat Haberleri</span>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showHome()">
+      <span class="logo-text">Turizm<span>Pulse</span></span>
+    </div>
+    <div class="header-divider"></div>
+    <span class="header-tagline">Seyahatin Nabzı</span>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Haber ara..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">&#128269;</button>
+    </div>
+    <a href="/admin" class="admin-btn">&#9881; Admin</a>
+  </div>
+</header>
+
+<nav>
+  <div class="inner" id="nav-cats">
+    <a href="#" onclick="showHome();return false" class="active" data-slug="">Anasayfa</a>
+  </div>
+</nav>
+
+<div id="breaking">
+  <div class="breaking-inner">
+    <span class="breaking-label">SON DAKİKA</span>
+    <div class="ticker"><div class="ticker-text" id="ticker-text">Yükleniyor...</div></div>
+  </div>
+</div>
+
+<!-- Ana sayfa -->
+<div id="news-list">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+      <!-- Sol: Featured + grid -->
+      <div>
+        <div class="section-header"><span class="sh-accent"></span><h2 id="section-title">Öne Çıkan Haberler</h2><div class="sh-line"></div></div>
+        <div id="featured-area"></div>
+        <br>
+        <div class="section-header"><span class="sh-accent"></span><h2>Son Haberler</h2><div class="sh-line"></div></div>
+        <div class="grid grid-4" id="latest-grid"></div>
+        <div style="text-align:center;margin:8px 0" id="load-more-btn" class="hidden">
+          <button onclick="loadMoreLatest()" style="background:var(--dark);color:#fff;border:none;padding:10px 28px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">Daha Fazla Göster</button>
+        </div>
+      </div>
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="widget">
+          <div class="widget-title">&#128293; En Çok Okunanlar</div>
+          <div class="widget-list" id="popular-list"></div>
+        </div>
+        <div class="widget">
+          <div class="widget-title">&#128196; Son Haberler</div>
+          <div class="widget-list" id="recent-list"></div>
+        </div>
+        <div class="widget">
+          <div class="widget-title">&#127977; Kategoriler</div>
+          <div id="cat-widget" style="padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Köşe Yazıları -->
+    <div id="columnists-section" style="margin-top:32px" class="hidden">
+      <div class="section-header"><span class="sh-accent"></span><h2>Köşe Yazıları</h2><div class="sh-line"></div></div>
+      <div class="col-grid" id="columnists-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Kategori sayfası -->
+<div id="cat-page">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+      <div>
+        <div class="section-header"><span class="sh-accent"></span><h2 id="cat-page-title"></h2><div class="sh-line"></div></div>
+        <div class="grid grid-4" id="cat-news-grid"></div>
+        <div style="text-align:center;margin:8px 0" id="cat-load-more" class="hidden">
+          <button onclick="loadMoreCat()" style="background:#1a1a2e;color:#fff;border:none;padding:10px 28px;border-radius:4px;cursor:pointer;font-size:14px">Daha Fazla Göster</button>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="widget">
+          <div class="widget-title">&#128293; En Çok Okunanlar</div>
+          <div class="widget-list" id="popular-list-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Haber detay -->
+<div id="news-detail">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+      <div>
+        <button class="back-btn" onclick="goBack()">&#8592; Geri</button>
+        <div id="article-content"></div>
+        <div id="related-section" style="margin-top:24px"></div>
+      </div>
+      <div class="sidebar">
+        <div class="widget">
+          <div class="widget-title">&#128293; En Çok Okunanlar</div>
+          <div class="widget-list" id="popular-list-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">Turizm<span>Pulse</span></div>
+      <p id="footer-tagline">Seyahatin nabzını takip edin.</p>
+    </div>
+    <div>
+      <h4>Kategoriler</h4>
+      <ul id="footer-cats"></ul>
+    </div>
+    <div>
+      <h4>Kurumsal</h4>
+      <ul>
+        <li><a href="#">Hakkımızda</a></li>
+        <li><a href="#">Reklam</a></li>
+        <li><a href="#">İletişim</a></li>
+        <li><a href="#">Gizlilik</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <p>info@turizmpulse.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> <span id="footer-site-name">TurizmPulse</span> — Tüm hakları saklıdır.</p>
+    <p style="color:#334155">Turizm &amp; Seyahat Haberleri</p>
+  </div>
+</footer>
+
+<script>
+let categories = [];
+let latestOffset = 0;
+let catOffset = 0;
+let currentCatSlug = '';
+let prevPage = 'home'; // 'home' or 'cat'
+
+const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function formatDate(d){
+  const dt = new Date(d);
+  return dt.getDate()+' '+months[dt.getMonth()]+' '+dt.getFullYear();
+}
+
+function imgTag(src, alt=''){
+  if(!src) return `<div class="img-placeholder">&#128247;</div>`;
+  return `<img src="${src}" alt="${escHtml(alt)}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\\'img-placeholder\\'>&#128247;</div>'">`;
+}
+function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+async function api(url){ const r=await fetch(url); return r.json(); }
+
+async function init(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const now = new Date();
+  document.getElementById('date-display').textContent = now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear()+' '+['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'][now.getDay()];
+
+  const [cats, settings] = await Promise.all([api('/api/categories'), api('/api/settings')]);
+  categories = cats;
+
+  if(settings.site_name){
+    document.title = settings.site_name;
+    document.querySelectorAll('#footer-site-name').forEach(el=>el.textContent=settings.site_name);
+  }
+  if(settings.site_tagline) document.getElementById('footer-tagline').textContent = settings.site_tagline;
+  if(settings.breaking_news){
+    document.getElementById('ticker-text').textContent = settings.breaking_news;
+  }
+
+  // Nav
+  const nav = document.getElementById('nav-cats');
+  cats.forEach(c=>{
+    const a = document.createElement('a');
+    a.href='#'; a.textContent=c.name; a.dataset.slug=c.slug;
+    a.onclick=(e)=>{e.preventDefault();showCategory(c.slug,c.name,c.color)};
+    nav.appendChild(a);
+  });
+
+  // Footer cats
+  const fc = document.getElementById('footer-cats');
+  cats.forEach(c=>{
+    fc.innerHTML += `<li><a href="#" onclick="showCategory('${c.slug}','${escHtml(c.name)}','${c.color}');return false">${escHtml(c.name)}</a></li>`;
+  });
+
+  // Cat widget
+  const cw = document.getElementById('cat-widget');
+  cats.forEach(c=>{
+    cw.innerHTML += `<a href="#" onclick="showCategory('${c.slug}','${escHtml(c.name)}','${c.color}');return false" style="background:${c.color};color:#fff;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600">${escHtml(c.name)}</a>`;
+  });
+
+  await loadHome();
+}
+
+async function loadHome(){
+  latestOffset = 0;
+  const [featData, latData, colData] = await Promise.all([
+    api('/api/news?featured=1&limit=6'),
+    api('/api/news?limit=8&offset=0'),
+    api('/api/columnists')
+  ]);
+  renderFeatured(featData.news);
+  document.getElementById('latest-grid').innerHTML = latData.news.map(newsCard).join('');
+  latestOffset = 8;
+  if(latData.total > 8) document.getElementById('load-more-btn').classList.remove('hidden');
+  else document.getElementById('load-more-btn').classList.add('hidden');
+  renderColumnists(colData);
+  await Promise.all([
+    loadPopular('popular-list'),
+    loadPopular('popular-list-2'),
+    loadPopular('popular-list-3'),
+    loadRecent()
+  ]);
+}
+
+function renderColumnists(data){
+  const section = document.getElementById('columnists-section');
+  const grid = document.getElementById('columnists-grid');
+  if(!data||!data.length){section.classList.add('hidden');return;}
+  section.classList.remove('hidden');
+  grid.innerHTML = data.map(c=>{
+    const initials = c.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    const avatar = c.photo
+      ? `<img src="${escHtml(c.photo)}" alt="${escHtml(c.name)}" class="col-avatar" onerror="this.outerHTML='<div class=\\'col-avatar-placeholder\\'>${initials}</div>'">`
+      : `<div class="col-avatar-placeholder">${initials}</div>`;
+    const latest = c.latest;
+    return `<div class="col-card" onclick="${latest?`openNews('${latest.slug}')`:''}">
+      <div class="col-author">
+        ${avatar}
+        <div class="col-author-info">
+          <h4>${escHtml(c.name)}</h4>
+          <span>${escHtml(c.title||'')}</span>
+        </div>
+      </div>
+      <div class="col-divider"></div>
+      ${latest ? `
+      <div class="col-article">
+        <h5>${escHtml(latest.title)}</h5>
+        <p>${escHtml((latest.summary||'').substring(0,90))}${(latest.summary||'').length>90?'...':''}</p>
+        <div class="col-date">${formatDate(latest.published_at)}</div>
+      </div>` : `<p style="font-size:12px;color:var(--muted)">Henüz yazı eklenmedi.</p>`}
+    </div>`;
+  }).join('');
+}
+
+async function loadMoreLatest(){
+  const data = await api(`/api/news?limit=8&offset=${latestOffset}`);
+  document.getElementById('latest-grid').innerHTML += data.news.map(newsCard).join('');
+  latestOffset += 8;
+  if(latestOffset >= data.total) document.getElementById('load-more-btn').classList.add('hidden');
+}
+
+async function loadMoreCat(){
+  const data = await api(`/api/news?category=${currentCatSlug}&limit=8&offset=${catOffset}`);
+  document.getElementById('cat-news-grid').innerHTML += data.news.map(newsCard).join('');
+  catOffset += 8;
+  if(catOffset >= data.total) document.getElementById('cat-load-more').classList.add('hidden');
+}
+
+async function loadPopular(containerId){
+  const data = await api('/api/news?limit=5');
+  // sort by view manually (we don't have endpoint, just show latest for popular widget)
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = data.news.slice(0,5).map(n=>`
+    <div class="item" onclick="openNews('${n.slug}')">
+      ${n.image?`<img src="${escHtml(n.image)}" alt="${escHtml(n.title)}" onerror="this.style.display='none'">`:''}
+      <div>
+        <h4>${escHtml(n.title)}</h4>
+        <span>${formatDate(n.published_at)}</span>
+      </div>
+    </div>`).join('');
+}
+
+async function loadRecent(){
+  const data = await api('/api/news?limit=5');
+  document.getElementById('recent-list').innerHTML = data.news.map(n=>`
+    <div class="item" onclick="openNews('${n.slug}')">
+      ${n.image?`<img src="${escHtml(n.image)}" alt="" onerror="this.style.display='none'">`:''}
+      <div><h4>${escHtml(n.title)}</h4><span>${formatDate(n.published_at)}</span></div>
+    </div>`).join('');
+}
+
+function newsCard(n){
+  const color = n.category_color||'#0ea5e9';
+  const breaking = n.is_breaking ? `<span class="cat-badge" style="background:#ef4444">Son Dakika</span> ` : '';
+  return `<div class="card" onclick="openNews('${n.slug}')">
+    <div class="img-wrap">${imgTag(n.image,n.title)}</div>
+    <div class="card-body">
+      <div>${n.category_name?`<span class="cat-badge" style="background:${color}">${escHtml(n.category_name)}</span>`:''} ${breaking}</div>
+      <h3>${escHtml(n.title)}</h3>
+      <p>${escHtml((n.summary||'').substring(0,80))}${(n.summary||'').length>80?'...':''}</p>
+      <div class="card-meta"><span>${formatDate(n.published_at)}</span><span class="dot"></span><span>&#128065; ${n.view_count||0}</span></div>
+    </div>
+  </div>`;
+}
+
+// SLIDER
+let sliderNews = [];
+let sliderIdx = 0;
+let sliderTimer = null;
+
+function renderFeatured(news){
+  const el = document.getElementById('featured-area');
+  if(!news||!news.length){el.innerHTML='<p class="loading">Haber bulunamadı.</p>';return;}
+  sliderNews = news;
+  sliderIdx = 0;
+
+  const slides = news.map((n,i)=>{
+    const color = n.category_color||'#0ea5e9';
+    const img = n.image ? `<img src="${escHtml(n.image)}" alt="${escHtml(n.title)}" onerror="this.style.display='none'">` : `<div class="img-placeholder">&#128247;</div>`;
+    return `<div class="slide" data-slug="${n.slug}" data-idx="${i}">
+      ${img}
+      <div class="hero-overlay"></div>
+      <div class="hero-body">
+        <div style="margin-bottom:8px">
+          ${n.category_name?`<span class="cat-badge" style="background:${color}">${escHtml(n.category_name)}</span>`:''}
+          ${n.is_breaking?'<span class="cat-badge" style="background:#ef4444;margin-left:6px">Son Dakika</span>':''}
+        </div>
+        <h3>${escHtml(n.title)}</h3>
+        <p>${escHtml((n.summary||'').substring(0,110))}${(n.summary||'').length>110?'...':''}</p>
+        <div class="card-meta"><span>${formatDate(n.published_at)}</span><span class="dot" style="background:#475569"></span><span>&#128065; ${n.view_count||0}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const dots = news.map((_,i)=>`<button class="slider-dot${i===0?' active':''}" onclick="sliderGo(${i})"></button>`).join('');
+
+  el.innerHTML = `
+    <div class="slider-wrap" style="margin-bottom:14px">
+      <div class="slider-track" id="slider-track">${slides}</div>
+      <button class="slider-arrow slider-prev" onclick="sliderMove(-1)">&#8249;</button>
+      <button class="slider-arrow slider-next" onclick="sliderMove(1)">&#8250;</button>
+      <div class="slider-dots">${dots}</div>
+    </div>`;
+
+  // Slide tıklama
+  el.querySelectorAll('.slide').forEach(s=>{
+    s.addEventListener('click', ()=>openNews(s.dataset.slug));
+  });
+
+  startSliderTimer();
+}
+
+function sliderGo(idx){
+  sliderIdx = (idx + sliderNews.length) % sliderNews.length;
+  document.getElementById('slider-track').style.transform = `translateX(-${sliderIdx*100}%)`;
+  document.querySelectorAll('.slider-dot').forEach((d,i)=>d.classList.toggle('active',i===sliderIdx));
+  resetSliderTimer();
+}
+
+function sliderMove(dir){ sliderGo(sliderIdx + dir); }
+
+function startSliderTimer(){
+  if(sliderTimer) clearInterval(sliderTimer);
+  sliderTimer = setInterval(()=>sliderMove(1), 5000);
+}
+function resetSliderTimer(){ startSliderTimer(); }
+
+async function showCategory(slug, name, color){
+  currentCatSlug = slug;
+  catOffset = 0;
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.slug===slug));
+  document.getElementById('cat-page-title').textContent = name;
+  document.getElementById('cat-page-title').style.color = color||'#1a1a2e';
+  const data = await api(`/api/news?category=${slug}&limit=8&offset=0`);
+  document.getElementById('cat-news-grid').innerHTML = data.news.map(newsCard).join('');
+  catOffset = 8;
+  if(data.total > 8) document.getElementById('cat-load-more').classList.remove('hidden');
+  else document.getElementById('cat-load-more').classList.add('hidden');
+  await loadPopular('popular-list-2');
+  showPage('cat');
+}
+
+async function openNews(slug){
+  prevPage = document.getElementById('cat-page').style.display==='block' ? 'cat' : 'home';
+  const data = await api(`/api/news/${slug}`);
+  if(data.error){alert(data.error);return;}
+  const n = data.news;
+  const color = n.category_color||'#e63946';
+  document.getElementById('article-content').innerHTML = `
+    <div class="article-header">
+      ${n.category_name?`<span class="cat-badge" style="background:${color}">${escHtml(n.category_name)}</span>`:''}
+      ${n.is_breaking?'<span class="cat-badge" style="background:#c0392b;margin-left:4px">SON DAKİKA</span>':''}
+      <h1>${escHtml(n.title)}</h1>
+      ${n.summary?`<p class="summary">${escHtml(n.summary)}</p>`:''}
+      <div class="article-meta">
+        <span>&#128100; ${escHtml(n.author||'Editör')}</span>
+        <span>&#128197; ${formatDate(n.published_at)}</span>
+        <span>&#128065; ${n.view_count||0} okuma</span>
+      </div>
+    </div>
+    ${n.image?`<img src="${escHtml(n.image)}" alt="${escHtml(n.title)}" class="article-image" onerror="this.style.display='none'">`:''}
+    <div class="article-content">${n.content||''}</div>`;
+
+  if(data.related&&data.related.length){
+    document.getElementById('related-section').innerHTML = `
+      <div class="section-header"><h2>İlgili Haberler</h2></div>
+      <div class="grid">${data.related.map(newsCard).join('')}</div>`;
+  } else {
+    document.getElementById('related-section').innerHTML='';
+  }
+  await loadPopular('popular-list-3');
+  showPage('detail');
+  window.scrollTo(0,0);
+}
+
+function showPage(page){
+  document.getElementById('news-list').style.display = page==='home'?'block':'none';
+  document.getElementById('cat-page').style.display = page==='cat'?'block':'none';
+  document.getElementById('news-detail').style.display = page==='detail'?'block':'none';
+}
+
+async function showHome(){
+  document.getElementById('search-input').value = '';
+  document.getElementById('section-title').textContent = 'Öne Çıkan Haberler';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.slug===''));
+  showPage('home');
+  await loadHome();
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  showPage(prevPage==='cat'?'cat':'home');
+  window.scrollTo(0,0);
+}
+
+
+async function doSearch(){
+  const q = document.getElementById('search-input').value.trim();
+  if(!q) return;
+  const data = await api(`/api/news?search=${encodeURIComponent(q)}&limit=20`);
+  document.getElementById('section-title').textContent = `"${q}" için ${data.total} sonuç`;
+  document.getElementById('featured-area').innerHTML = '';
+  document.getElementById('latest-grid').innerHTML = data.news.map(newsCard).join('');
+  document.getElementById('load-more-btn').classList.add('hidden');
+  showPage('home');
+  window.scrollTo(0,0);
+}
+
+init();
+</script>
+</body>
+</html>
